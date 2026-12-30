@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  docs-assets-and-release-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify docs hygiene, PNG integrity, and zero secret/path leaks
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path(".")
+          required = ["README.md", "LICENSE.md", "PRIVACY_AND_SECURITY.md", "SECURITY.md", "assets/icon-256x256.png"]
+          for rel in required:
+              assert (root / rel).is_file(), f"Missing required file: {rel}"
+
+          pngs = sorted((root / "assets").glob("*.png"))
+          assert len(pngs) >= 4, f"Expected >=4 PNG assets, got {len(pngs)}"
+          for p in pngs:
+              data = p.read_bytes()
+              assert data.startswith(b"\x89PNG\r\n\x1a\n") and len(data) > 1000, f"Invalid PNG: {p}"
+
+          secret_re = re.compile(r"(?:sk_live_|whsec_|ghp_[A-Za-z0-9]{20,}|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|/srv/remote-workspace|/root/ki)")
+          for p in sorted(root.glob("*.md")):
+              txt = p.read_text(encoding="utf-8")
+              hit = secret_re.search(txt)
+              assert not hit, f"{p}: forbidden secret/path pattern {hit.group(0)!r}"
+          print(f"PASS: {len(required)} required files, {len(pngs)} valid PNGs, 0 secret/path leaks.")
+          PY
+
+      - name: Verify public v1.0.0 release assets against SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          BASE="https://github.com/Liebreich-Software/keystore-tls-studio/releases/download/v1.0.0"
+          TMPD="$(mktemp -d)"
+          trap 'rm -rf "${TMPD}"' EXIT
+          curl -fsSL "${BASE}/SHA256SUMS.txt" -o "${TMPD}/SHA256SUMS.txt"
+          curl -fsSL "${BASE}/keystore-tls-studio-2027.1.0.zip" -o "${TMPD}/keystore-tls-studio-2027.1.0.zip"
+          curl -fsSL "${BASE}/liebreich-keystore-tls-studio-1.0.0.vsix" -o "${TMPD}/liebreich-keystore-tls-studio-1.0.0.vsix"
+          (cd "${TMPD}" && sha256sum -c SHA256SUMS.txt)
