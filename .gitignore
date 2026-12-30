@@ -1,0 +1,6 @@
+.DS_Store
+*.key
+*.jks
+*.p12
+*.pfx
+*.env
