@@ -23,14 +23,14 @@
 
 ## Team Pro (Offline License — Zero Cloud Phone-Home)
 
-| Feature | JetBrains (`PLIEBREICHKSTR`, `optional="true"`) | VS Code & Open VSX |
+| Feature | JetBrains (`PLIEBREICHKSTR`, `optional="true"`) | VS Code & VSCodium (`.vsix`) |
 |---|---|---|
 | Repo-wide expiry & weak-crypto scanner | Included (with optional VCS pre-commit gate) | Included (symlink-jailed) |
 | RSA / EC / Ed25519 cert ↔ private key match | Included (constant-time SPKI parity, wiped RAM) | Included (`try/finally` `keyBuf.fill(0)`) |
 | Lossless `JKS <-> PKCS#12 <-> PEM` converter | Included (pure JDK 21 `KeyStore`) | — (use JetBrains or `keytool`) |
 | Zero-secret SARIF 2.1.0 & JUnit XML CI export | Included | Included |
 
-*JetBrains Marketplace pricing and any trial terms are configured strictly in the JetBrains Marketplace Vendor Portal (MoR: JetBrains s.r.o.). VS Code / Open VSX Team Pro unlocks offline via signed Ed25519 JWT.*
+*JetBrains Marketplace pricing and any trial terms are configured strictly in the JetBrains Marketplace Vendor Portal (MoR: JetBrains s.r.o.). VS Code / VSCodium (`.vsix`) Team Pro unlocks offline via signed Ed25519 JWT.*
 
 ![SPKI key match, lossless converter, and SARIF 2.1.0 / JUnit XML CI export](assets/screenshot-3-match-ci.png)
 
@@ -38,7 +38,7 @@
 
 - **Zero Network Egress:** Zero HTTP/HTTPS requests, zero analytics, zero third-party runtime dependencies.
 - **JetBrains (`2027.1.0`):** Pure Java 21 (`IC-242` through `IU-263` verified compatible, `0` internal API usages, `9/9` JUnit tests).
-- **VS Code / Open VSX (`1.0.0`):** `.pem`, `.crt`, `.cer`, `.der`, and binary `.jks` parse natively in pure Node.js. Encrypted `.p12`/`.pfx` files use local `execFile("openssl")` (no shell, password via `env:LKS_P12_PASS`, automatic `-legacy` retry strictly on OpenSSL 3 legacy-provider errors). `.jceks` provides a safe shell-quoted `keytool` command.
+- **VS Code / VSCodium (`.vsix`, `1.0.0`):** `.pem`, `.crt`, `.cer`, `.der`, and binary `.jks` parse natively in pure Node.js. Encrypted `.p12`/`.pfx` files use local `execFile("openssl")` (no shell, password via `env:LKS_P12_PASS`, automatic `-legacy` retry strictly on OpenSSL 3 legacy-provider errors). `.jceks` provides a safe shell-quoted `keytool` command.
 - **Verify Downloads:**
   ```bash
   curl -fsSLO https://github.com/Liebreich-Software/keystore-tls-studio/releases/download/v1.0.0/keystore-tls-studio-2027.1.0.zip
