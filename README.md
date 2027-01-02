@@ -50,3 +50,16 @@
 ## Support & Security Reporting
 
 See [SECURITY.md](SECURITY.md) and [PRIVACY_AND_SECURITY.md](PRIVACY_AND_SECURITY.md), or email `support@liebreichsoftware.com`.
+---
+
+## Enterprise Security, Zero-Egress Trust Pack & B2B Partner Kit
+
+Evaluating this repository for enterprise procurement, CISO review, or agency/ERP integration? Download our primary-source verification pack in one click:
+
+- **1-Page Zero-Egress Security & GDPR AVV (PDF):** [liebreich-zero-egress-security-avv-2027.pdf](https://liebreichsoftware.com/assets/docs/liebreich-zero-egress-security-avv-2027.pdf)
+- **2-Page Enterprise CAIQ-Lite v4.0.3 (PDF):** [liebreich-enterprise-caiq-lite-2027.pdf](https://liebreichsoftware.com/assets/docs/liebreich-enterprise-caiq-lite-2027.pdf)
+- **CycloneDX 1.5 SBOM Index — 40 Artifacts (JSON):** [liebreich-sbom-index-2027.json](https://liebreichsoftware.com/assets/docs/liebreich-sbom-index-2027.json)
+- **1-Page B2B2B Agency, ERP & Sovereign KYB Partner Kit (PDF):** [liebreich-b2b2b-agency-api-partner-kit-2027.pdf](https://liebreichsoftware.com/assets/docs/liebreich-b2b2b-agency-api-partner-kit-2027.pdf)
+- **Security Policy & Direct Support:** [SECURITY.md](SECURITY.md) · `support@liebreichsoftware.com` · [liebreichsoftware.com/security.html](https://liebreichsoftware.com/security.html)
+
+© 2027 Liebreich Software · Technical compliance engineering (no legal or tax advice, § 2 RDG; direct EUR prices final per § 19 UStG).
